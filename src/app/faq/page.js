@@ -1,166 +1,148 @@
-'use client';
+import FaqClient from './FaqClient';
 
-import { useState, useEffect } from 'react';
-import api from '@/utils/axiosInstance';
+export const metadata = {
+    title: 'Wholesale Stationery FAQs | Cursive Letters Ly',
+    description: 'Find answers to common questions about wholesale stationery, bulk orders, minimum order quantities, payments, shipping and imported products at Cursive Letters Ly.',
+    alternates: {
+        canonical: 'https://cursiveletters.in/faq',
+    },
+    robots: {
+        index: true,
+        follow: true,
+    },
+    openGraph: {
+        type: 'website',
+        title: 'Wholesale Stationery FAQs | Cursive Letters Ly',
+        description: 'Find answers to common questions about wholesale stationery, bulk orders, payments and shipping at Cursive Letters.',
+        url: 'https://cursiveletters.in/faq',
+    },
+    twitter: {
+        card: 'summary',
+        title: 'Wholesale Stationery FAQs | Cursive Letters Ly',
+        description: 'Get answers to common questions about wholesale stationery, bulk orders and imported products.',
+    },
+};
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'FAQPage',
+            '@id': 'https://cursiveletters.in/faq#faq',
+            url: 'https://cursiveletters.in/faq',
+            name: 'Frequently Asked Questions - Cursive Letters',
+            mainEntity: [
+                {
+                    '@type': 'Question',
+                    name: 'What products does Cursive Letters offer?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Cursive Letters is an importer and wholesaler of stationery products, creative accessories and everyday utility products.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'Does Cursive Letters offer wholesale stationery products?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Cursive Letters focuses on wholesale and bulk product supply for retailers, shopkeepers, distributors and online sellers.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'How can I place a bulk order?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'You can explore products on the website and contact the Cursive Letters team for bulk order enquiries, product availability and purchasing information.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'What is the minimum order quantity (MOQ)?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Minimum order quantity may vary depending on the product. Contact the Cursive Letters team to confirm the MOQ for a specific product.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'Does Cursive Letters provide GST invoices?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Contact the sales team to confirm GST invoice availability and applicable billing requirements.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'How can I check product availability?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'You can browse the Shop and Categories sections of the website. For specific product availability and bulk requirements, contact the Cursive Letters team.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'Does Cursive Letters supply products to online sellers and retailers?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Cursive Letters offers wholesale products for business buyers, including retailers, shopkeepers and online sellers.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'How can I contact Cursive Letters for wholesale enquiries?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Contact Cursive Letters by phone at +91 99589 66630 or email cursivelettersly@gmail.com.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'Where can I find product information?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'Visit the Shop and Categories pages to explore available products. You can contact the Cursive Letters team for further product details.',
+                    },
+                },
+                {
+                    '@type': 'Question',
+                    name: 'How can I get support for my order?',
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: 'For order-related assistance, contact the Cursive Letters team by phone or email with your order details.',
+                    },
+                },
+            ],
+        },
+        {
+            '@type': 'BreadcrumbList',
+            '@id': 'https://cursiveletters.in/faq#breadcrumb',
+            itemListElement: [
+                {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Home',
+                    item: 'https://cursiveletters.in/',
+                },
+                {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'FAQ',
+                    item: 'https://cursiveletters.in/faq',
+                },
+            ],
+        },
+    ],
+};
 
 export default function FAQPage() {
-    const [faqs, setFaqs] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-    const [expandedItems, setExpandedItems] = useState({});
-
-    useEffect(() => {
-        fetchFAQs();
-    }, []);
-
-    const fetchFAQs = async () => {
-        try {
-            setLoading(true);
-            const response = await api.get('/faq');
-            setFaqs(response.data.data || []);
-        } catch (error) {
-            console.error('Error fetching FAQs:', error);
-            setError('Failed to load FAQs');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const toggleExpanded = (id) => {
-        setExpandedItems(prev => ({
-            ...prev,
-            [id]: !prev[id]
-        }));
-    };
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-                <div className="text-center">
-                    <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-600 border-t-transparent mx-auto mb-4"></div>
-                    <p className="text-gray-600 text-lg">Loading FAQs...</p>
-                </div>
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-                <div className="text-center">
-                    <div className="text-red-500 text-6xl mb-4">⚠️</div>
-                    <h2 className="text-2xl font-bold text-gray-800 mb-2">Oops! Something went wrong</h2>
-                    <p className="text-gray-600 mb-4">{error}</p>
-                    <button
-                        onClick={fetchFAQs}
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors"
-                    >
-                        Try Again
-                    </button>
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-            {/* Hero Section */}
-            <div className="relative bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white py-20">
-                <div className="absolute inset-0 bg-black/20"></div>
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <div className="animate-fade-in-up">
-                        <h1 className="text-5xl md:text-6xl font-bold mb-6" style={{ fontFamily: 'var(--font-ledger)' }}>
-                            Frequently Asked Questions
-                        </h1>
-                        <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
-                            Find answers to common questions about our products, shipping, returns, and more.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            {/* FAQ Section */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                {faqs.length === 0 ? (
-                    <div className="text-center py-20">
-                        <div className="text-gray-400 text-6xl mb-4">❓</div>
-                        <h3 className="text-2xl font-bold text-gray-800 mb-2">No FAQs available</h3>
-                        <p className="text-gray-600">Check back later for frequently asked questions.</p>
-                    </div>
-                ) : (
-                    <div className="space-y-4">
-                        {faqs.map((faq, index) => (
-                            <div
-                                key={faq.id}
-                                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden"
-                            >
-                                <button
-                                    onClick={() => toggleExpanded(faq.id)}
-                                    className="w-full px-6 py-6 text-left focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <h3 className="text-lg font-semibold text-gray-900 pr-4">
-                                            {faq.question}
-                                        </h3>
-                                        <div className="flex-shrink-0">
-                                            <svg
-                                                className={`w-6 h-6 text-gray-500 transition-transform duration-200 ${expandedItems[faq.id] ? 'rotate-180' : ''
-                                                    }`}
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth={2}
-                                                    d="M19 9l-7 7-7-7"
-                                                />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </button>
-
-                                {expandedItems[faq.id] && (
-                                    <div className="px-6 pb-6">
-                                        <div className="border-t border-gray-200 pt-4">
-                                            <div className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                                                {faq.answer}
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            {/* Call to Action */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'var(--font-ledger)' }}>
-                        Still have questions?
-                    </h2>
-                    <p className="text-xl text-blue-100 mb-8">
-                        Can't find what you're looking for? Contact our support team for assistance.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a
-                            href="/contact"
-                            className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-                        >
-                            Contact Support
-                        </a>
-                        <a
-                            href="/products"
-                            className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors"
-                        >
-                            Browse Products
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <FaqClient />
+        </>
     );
 }

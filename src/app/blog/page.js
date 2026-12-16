@@ -3,6 +3,36 @@ import Image from 'next/image';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
 
+export const metadata = {
+    title: 'Wholesale Stationery Blogs & Guides | Cursive Letters Ly',
+    description: 'Explore stationery guides, wholesale buying tips, imported product insights, calligraphy tutorials and business advice for retailers and online sellers.',
+    alternates: {
+        canonical: 'https://cursiveletters.in/blog',
+    },
+    robots: {
+        index: true,
+        follow: true,
+    },
+    openGraph: {
+        type: 'website',
+        title: 'Wholesale Stationery Blogs & Guides | Cursive Letters',
+        description: 'Explore stationery guides, wholesale buying tips, imported product insights and business advice.',
+        url: 'https://cursiveletters.in/blog',
+        siteName: 'Cursive Letters Ly',
+        images: [
+            {
+                url: 'https://cly-pull-bunny.b-cdn.net/sliders/desktop/Kids_stationary_(2)-1767680304548-et6yxd3i5rf.jpg',
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Wholesale Stationery Blogs & Guides | Cursive Letters Ly',
+        description: 'Discover stationery guides, wholesale tips and imported product insights.',
+        images: ['https://cly-pull-bunny.b-cdn.net/sliders/desktop/Kids_stationary_(2)-1767680304548-et6yxd3i5rf.jpg'],
+    },
+};
+
 async function fetchBlogData({ search = '', categorySlug = '', tagSlug = '', page = 1, limit = 9 }) {
     const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'https://api.cursiveletters.in/api';
     try {
@@ -56,8 +86,79 @@ export default async function BlogLandingPage({ searchParams }) {
         ? posts.filter(p => p.id !== featuredPost.id)
         : posts;
 
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Blog',
+                '@id': 'https://cursiveletters.in/blog#blog',
+                name: 'The Cursive Letters Blog',
+                url: 'https://cursiveletters.in/blog',
+                description: 'Discover calligraphy guides, stationery reviews, styling inspiration and tutorials.',
+                publisher: {
+                    '@id': 'https://cursiveletters.in/#organization',
+                },
+                inLanguage: 'en-IN',
+            },
+            {
+                '@type': 'CollectionPage',
+                '@id': 'https://cursiveletters.in/blog#webpage',
+                url: 'https://cursiveletters.in/blog',
+                name: 'Wholesale Stationery Blogs & Guides',
+                description: 'Explore stationery guides, wholesale buying tips, imported product insights and business advice.',
+                isPartOf: {
+                    '@id': 'https://cursiveletters.in/#website',
+                },
+                mainEntity: {
+                    '@id': 'https://cursiveletters.in/blog#blog',
+                },
+                breadcrumb: {
+                    '@id': 'https://cursiveletters.in/blog#breadcrumb',
+                },
+                inLanguage: 'en-IN',
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': 'https://cursiveletters.in/blog#breadcrumb',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://cursiveletters.in/',
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Blog',
+                        item: 'https://cursiveletters.in/blog',
+                    },
+                ],
+            },
+            {
+                '@type': 'ItemList',
+                '@id': 'https://cursiveletters.in/blog#articles',
+                name: 'Cursive Letters Blog Articles',
+                itemListOrder: 'https://schema.org/ItemListOrderDescending',
+                itemListElement: (posts || []).map((post, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    item: {
+                        '@type': 'BlogPosting',
+                        headline: post.title,
+                        url: `https://cursiveletters.in/blog/${post.slug}`,
+                    },
+                })),
+            },
+        ],
+    };
+
     return (
         <div className="min-h-screen bg-gray-50/50 py-12 px-4 md:px-12 lg:px-24">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             {/* Header section */}
             <div className="max-w-7xl mx-auto text-center mb-12">
                 <span className="text-sm font-semibold tracking-wider text-amber-600 uppercase">Our Journal</span>
