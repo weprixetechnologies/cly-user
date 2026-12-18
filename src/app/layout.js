@@ -27,7 +27,7 @@ export const metadata = {
   title: "Cursive Letters Ly",
   description: "Welcome to CLY, India's largest stationary point for imported items. We are your one-stop destination for quality stationary products, offering a wide range of imported goods that meet the highest standards of quality and reliability.",
   verification: {
-    google: "gn2DNHluONpfF8NTB9Lu1gfLJEbNyAbrS2JobvvK6FI",
+    google: "YlJ3mjt1l1apJFT-gwafuW_TEYp6LPU5efFjMbdrb-s",
   },
 };
 
