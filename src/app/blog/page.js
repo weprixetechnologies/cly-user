@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-export const revalidate = 60; // ISR: revalidate every 60 seconds
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
     title: 'Wholesale Stationery Blogs & Guides | Cursive Letters Ly',
@@ -43,7 +43,7 @@ async function fetchBlogData({ search = '', categorySlug = '', tagSlug = '', pag
         if (categorySlug) url.searchParams.set('category_slug', categorySlug);
         if (tagSlug) url.searchParams.set('tag_slug', tagSlug);
 
-        const res = await fetch(url.toString(), { next: { revalidate: 60 } });
+        const res = await fetch(url.toString(), { cache: 'no-store' });
         if (!res.ok) return { posts: [], pagination: { totalPosts: 0, totalPages: 1, currentPage: 1 } };
         return await res.json();
     } catch (err) {
@@ -55,7 +55,7 @@ async function fetchBlogData({ search = '', categorySlug = '', tagSlug = '', pag
 async function fetchCategories() {
     const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'https://api.cursiveletters.in/api';
     try {
-        const res = await fetch(`${apiBase}/blog/categories`, { next: { revalidate: 300 } });
+        const res = await fetch(`${apiBase}/blog/categories`, { cache: 'no-store' });
         if (!res.ok) return [];
         const json = await res.json();
         return json.data || [];

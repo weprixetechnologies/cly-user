@@ -4,12 +4,12 @@ import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import ViewCounter from './ViewCounter';
 
-export const revalidate = 60; // ISR: revalidate every 60 seconds
+export const dynamic = 'force-dynamic';
 
 const fetchPostDetail = cache(async (slug) => {
     const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'https://api.cursiveletters.in/api';
     try {
-        const res = await fetch(`${apiBase}/blog/posts/${slug}`, { next: { revalidate: 60 } });
+        const res = await fetch(`${apiBase}/blog/posts/${slug}`, { cache: 'no-store' });
         if (!res.ok) return null;
         return await res.json();
     } catch (err) {
@@ -17,23 +17,6 @@ const fetchPostDetail = cache(async (slug) => {
         return null;
     }
 });
-
-/**
- * Pre-render all published blog slugs at build time.
- * Googlebot will get static HTML instantly instead of waiting for SSR.
- */
-export async function generateStaticParams() {
-    const apiBase = process.env.NEXT_PUBLIC_API_BASE || 'https://api.cursiveletters.in/api';
-    try {
-        const res = await fetch(`${apiBase}/blog/sitemap-data`, { next: { revalidate: 60 } });
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.data || []).map(post => ({ slug: post.slug }));
-    } catch (err) {
-        console.error('[generateStaticParams] Failed to fetch blog slugs:', err);
-        return [];
-    }
-}
 
 // Generate dynamic SEO Metadata
 export async function generateMetadata({ params }) {
